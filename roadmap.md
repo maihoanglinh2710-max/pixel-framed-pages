@@ -1,5 +1,10 @@
 # Portfolio scaffold
 
+## Home page content
+
+- [x] Add supplied portrait, introduction, four stats, hiring categories, six projects, toolkit and email invitation.
+- [x] Verify seven images, six project links, work scrolling and layouts at 1280px, 722px and 390px; 14 tests passed.
+
 - [x] Editorial design system and shared navigation/footer.
 - [x] Eight pages with page-specific metadata and empty content sections.
 - [x] Reusable proof, stats, tools, notes and image lightbox.

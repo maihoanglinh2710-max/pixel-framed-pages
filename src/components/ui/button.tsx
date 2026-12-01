@@ -12,6 +12,8 @@ const buttonVariants = cva(
         navigation:
           "nav-link h-auto rounded-none p-0 hover:text-primary data-[active=true]:text-primary",
         cv: "h-10 rounded-md bg-foreground px-4 text-primary-foreground hover:bg-foreground/85",
+        editorial:
+          "h-10 rounded-md border border-border bg-background px-4 text-foreground hover:bg-muted",
         default: "bg-primary text-primary-foreground shadow hover:bg-primary/90",
         destructive: "bg-destructive text-destructive-foreground shadow-sm hover:bg-destructive/90",
         outline:

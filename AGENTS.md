@@ -37,3 +37,4 @@ use the editor.
 - Define editorial styles and semantic color tokens in src/styles.css; use Button variants for interactive controls to keep the design consistent.
 - Keep project navigation and reusable page metadata in src/lib/portfolio.ts so project links and social metadata stay consistent.
 - Use shared page layouts and proof components with optional content so unpublished case studies remain empty without invented claims.
+- Keep Home project summaries, metrics and tools in src/lib/home-content.ts, with concrete metric tests to prevent attribution drift.

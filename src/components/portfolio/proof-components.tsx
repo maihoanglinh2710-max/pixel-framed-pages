@@ -7,9 +7,9 @@ export type GalleryImage = { src: string; alt: string; caption?: string };
 
 export function StatCard({ number, label }: { number: string; label: string }) {
   return (
-    <div className="rounded-lg border p-6">
-      <p className="font-display text-5xl font-bold text-primary">{number}</p>
-      <p className="mt-3 text-sm text-muted-foreground">{label}</p>
+    <div className="stat-card">
+      <p className="stat-number">{number}</p>
+      <p className="stat-label">{label}</p>
     </div>
   );
 }
