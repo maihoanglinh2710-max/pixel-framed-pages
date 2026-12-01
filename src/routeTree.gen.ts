@@ -10,33 +10,128 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AboutRouteImport } from './routes/about'
+import { Route as AiLabRouteImport } from './routes/ai-lab'
+import { Route as BuilderRouteImport } from './routes/builder'
+import { Route as WorkDinhHuongRouteImport } from './routes/work.dinh-huong'
+import { Route as WorkFanvietRouteImport } from './routes/work.fanviet'
+import { Route as WorkIsfmRouteImport } from './routes/work.isfm'
+import { Route as WorkUncoverYourGlowRouteImport } from './routes/work.uncover-your-glow'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AboutRoute = AboutRouteImport.update({
+  id: '/about',
+  path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AiLabRoute = AiLabRouteImport.update({
+  id: '/ai-lab',
+  path: '/ai-lab',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BuilderRoute = BuilderRouteImport.update({
+  id: '/builder',
+  path: '/builder',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WorkDinhHuongRoute = WorkDinhHuongRouteImport.update({
+  id: '/work/dinh-huong',
+  path: '/work/dinh-huong',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WorkFanvietRoute = WorkFanvietRouteImport.update({
+  id: '/work/fanviet',
+  path: '/work/fanviet',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WorkIsfmRoute = WorkIsfmRouteImport.update({
+  id: '/work/isfm',
+  path: '/work/isfm',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WorkUncoverYourGlowRoute = WorkUncoverYourGlowRouteImport.update({
+  id: '/work/uncover-your-glow',
+  path: '/work/uncover-your-glow',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/ai-lab': typeof AiLabRoute
+  '/builder': typeof BuilderRoute
+  '/work/dinh-huong': typeof WorkDinhHuongRoute
+  '/work/fanviet': typeof WorkFanvietRoute
+  '/work/isfm': typeof WorkIsfmRoute
+  '/work/uncover-your-glow': typeof WorkUncoverYourGlowRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/ai-lab': typeof AiLabRoute
+  '/builder': typeof BuilderRoute
+  '/work/dinh-huong': typeof WorkDinhHuongRoute
+  '/work/fanviet': typeof WorkFanvietRoute
+  '/work/isfm': typeof WorkIsfmRoute
+  '/work/uncover-your-glow': typeof WorkUncoverYourGlowRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/ai-lab': typeof AiLabRoute
+  '/builder': typeof BuilderRoute
+  '/work/dinh-huong': typeof WorkDinhHuongRoute
+  '/work/fanviet': typeof WorkFanvietRoute
+  '/work/isfm': typeof WorkIsfmRoute
+  '/work/uncover-your-glow': typeof WorkUncoverYourGlowRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/about'
+    | '/ai-lab'
+    | '/builder'
+    | '/work/dinh-huong'
+    | '/work/fanviet'
+    | '/work/isfm'
+    | '/work/uncover-your-glow'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/about'
+    | '/ai-lab'
+    | '/builder'
+    | '/work/dinh-huong'
+    | '/work/fanviet'
+    | '/work/isfm'
+    | '/work/uncover-your-glow'
+  id:
+    | '__root__'
+    | '/'
+    | '/about'
+    | '/ai-lab'
+    | '/builder'
+    | '/work/dinh-huong'
+    | '/work/fanviet'
+    | '/work/isfm'
+    | '/work/uncover-your-glow'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AboutRoute: typeof AboutRoute
+  AiLabRoute: typeof AiLabRoute
+  BuilderRoute: typeof BuilderRoute
+  WorkDinhHuongRoute: typeof WorkDinhHuongRoute
+  WorkFanvietRoute: typeof WorkFanvietRoute
+  WorkIsfmRoute: typeof WorkIsfmRoute
+  WorkUncoverYourGlowRoute: typeof WorkUncoverYourGlowRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +143,67 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/about': {
+      id: '/about'
+      path: '/about'
+      fullPath: '/about'
+      preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ai-lab': {
+      id: '/ai-lab'
+      path: '/ai-lab'
+      fullPath: '/ai-lab'
+      preLoaderRoute: typeof AiLabRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/builder': {
+      id: '/builder'
+      path: '/builder'
+      fullPath: '/builder'
+      preLoaderRoute: typeof BuilderRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/work/dinh-huong': {
+      id: '/work/dinh-huong'
+      path: '/work/dinh-huong'
+      fullPath: '/work/dinh-huong'
+      preLoaderRoute: typeof WorkDinhHuongRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/work/fanviet': {
+      id: '/work/fanviet'
+      path: '/work/fanviet'
+      fullPath: '/work/fanviet'
+      preLoaderRoute: typeof WorkFanvietRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/work/isfm': {
+      id: '/work/isfm'
+      path: '/work/isfm'
+      fullPath: '/work/isfm'
+      preLoaderRoute: typeof WorkIsfmRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/work/uncover-your-glow': {
+      id: '/work/uncover-your-glow'
+      path: '/work/uncover-your-glow'
+      fullPath: '/work/uncover-your-glow'
+      preLoaderRoute: typeof WorkUncoverYourGlowRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AboutRoute: AboutRoute,
+  AiLabRoute: AiLabRoute,
+  BuilderRoute: BuilderRoute,
+  WorkDinhHuongRoute: WorkDinhHuongRoute,
+  WorkFanvietRoute: WorkFanvietRoute,
+  WorkIsfmRoute: WorkIsfmRoute,
+  WorkUncoverYourGlowRoute: WorkUncoverYourGlowRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

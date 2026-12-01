@@ -9,6 +9,9 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
+        navigation:
+          "nav-link h-auto rounded-none p-0 hover:text-primary data-[active=true]:text-primary",
+        cv: "h-10 rounded-md bg-foreground px-4 text-primary-foreground hover:bg-foreground/85",
         default: "bg-primary text-primary-foreground shadow hover:bg-primary/90",
         destructive: "bg-destructive text-destructive-foreground shadow-sm hover:bg-destructive/90",
         outline:

@@ -14,4 +14,16 @@ describe("App routing", () => {
 
     expect(matches.at(-1)?.routeId).not.toBe(rootRouteId);
   });
+  it.each([
+    "/work/fanviet",
+    "/work/dinh-huong",
+    "/work/isfm",
+    "/work/uncover-your-glow",
+    "/ai-lab",
+    "/builder",
+    "/about",
+  ])("matches the requested portfolio page %s", (path) => {
+    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+    expect(router.matchRoutes(path).at(-1)?.routeId).toBe(path);
+  });
 });

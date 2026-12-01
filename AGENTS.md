@@ -1,4 +1,5 @@
 <!-- LOVABLE:BEGIN -->
+
 > [!IMPORTANT]
 > This project is connected to [Lovable](https://lovable.dev). Avoid rewriting
 > published git history — force pushing, or rebasing/amending/squashing commits
@@ -27,4 +28,12 @@ use the editor.
   `LOVABLE_API_KEY`. When Lovable does not provide one, users can bring their
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
+
 <!-- LOVABLE:END -->
+
+## Portfolio architecture
+
+- Keep shared navigation and footer in the root's SiteShell around Outlet so every content page shares the same layout.
+- Define editorial styles and semantic color tokens in src/styles.css; use Button variants for interactive controls to keep the design consistent.
+- Keep project navigation and reusable page metadata in src/lib/portfolio.ts so project links and social metadata stay consistent.
+- Use shared page layouts and proof components with optional content so unpublished case studies remain empty without invented claims.
