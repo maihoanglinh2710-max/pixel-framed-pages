@@ -3,7 +3,51 @@ import * as Dialog from "@radix-ui/react-dialog";
 import { ArrowLeft, ArrowRight, ArrowUpRight, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
-export type GalleryImage = { src: string; alt: string; caption?: string };
+export type GalleryImage = { src: string; alt: string; caption?: string; pending?: boolean };
+
+export function ImageSlot({ image, className = "" }: { image: GalleryImage; className?: string }) {
+  if (image.pending)
+    return (
+      <div
+        className={`image-placeholder ${className}`}
+        role="img"
+        aria-label={`Image coming soon: ${image.alt}`}
+      >
+        <span>{image.src.split("/").pop()}</span>
+      </div>
+    );
+  return (
+    <img
+      src={image.src}
+      alt={image.alt}
+      loading="lazy"
+      className={`h-auto w-full object-contain ${className}`}
+    />
+  );
+}
+
+export function CaseSection({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <section className="case-section scroll-reveal" aria-label={title}>
+      <h2>{title}</h2>
+      <div className="mt-6">{children}</div>
+    </section>
+  );
+}
+
+export function BulletList({ items }: { items: readonly string[] }) {
+  return (
+    <ul className="case-list">
+      {items.map((item) => (
+        <li key={item}>{item}</li>
+      ))}
+    </ul>
+  );
+}
+
+export function Observation({ children }: { children: ReactNode }) {
+  return <aside className="observation">{children}</aside>;
+}
 
 export function StatCard({ number, label }: { number: string; label: string }) {
   return (
@@ -39,16 +83,11 @@ export function ProofCard({
   image: GalleryImage;
   caption: string;
   metric: string;
-  originalUrl?: string;
+  originalUrl?: string | undefined;
 }) {
   return (
     <figure className="work-card">
-      <img
-        src={image.src}
-        alt={image.alt}
-        loading="lazy"
-        className="h-auto w-full object-contain"
-      />
+      <ImageSlot image={image} />
       <figcaption className="space-y-3 p-5">
         <span className="inline-block rounded-full bg-muted px-3 py-1 text-xs font-medium text-primary">
           {metric}
