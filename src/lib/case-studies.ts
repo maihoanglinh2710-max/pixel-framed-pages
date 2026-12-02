@@ -12,6 +12,14 @@ export const uploadedImages = new Set([
   "fanviet-fb-truyen-thong-121k.jpg",
   "fanviet-fb-khoanh-khac-20k.jpg",
   "dinhhuong-sephora-35k.jpg",
+  "fanviet-fb-dung-bao-gio-bo-cuoc.jpg",
+  "fanviet-fb-post-mat-nham-mat-mo.jpg",
+  "fanviet-fb-post-thiet-bi.jpg",
+  "dinhhuong-page-14k.jpg",
+  "dinhhuong-top-san-pham-23k.jpg",
+  "dinhhuong-review-den-18k.jpg",
+  "dinhhuong-recap-dai-han-3k5.jpg",
+  "dinhhuong-cap-toc-hay-dai-han-2k.jpg",
 ]);
 
 export function caseImage(file: string, alt: string): GalleryImage {
@@ -116,6 +124,14 @@ export const dinhHuongTop: readonly ProofItem[] = [
     metric: "35K views",
     image: caseImage(
       "dinhhuong-sephora-35k.jpg",
+  "fanviet-fb-dung-bao-gio-bo-cuoc.jpg",
+  "fanviet-fb-post-mat-nham-mat-mo.jpg",
+  "fanviet-fb-post-thiet-bi.jpg",
+  "dinhhuong-page-14k.jpg",
+  "dinhhuong-top-san-pham-23k.jpg",
+  "dinhhuong-review-den-18k.jpg",
+  "dinhhuong-recap-dai-han-3k5.jpg",
+  "dinhhuong-cap-toc-hay-dai-han-2k.jpg",
       "Dinh Huong Sephora sale must-buy products reel with 35K views",
     ),
     url: "https://www.facebook.com/reel/989846813748620",

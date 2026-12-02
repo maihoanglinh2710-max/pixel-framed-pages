@@ -9,5 +9,5 @@
 - [x] Eight pages with page-specific metadata and empty content sections.
 - [x] Reusable proof, stats, tools, notes and image lightbox.
 - [x] Verify desktop/mobile navigation and route coverage (8 tests passed; all pages opened without errors).
-- [x] Fanviet and Dinh Huong case studies built; 11 images pending upload (shown as named placeholders).
+- [x] Fanviet and Dinh Huong case studies built; 2 images pending (dinhhuong-boc-tach-1k3.jpg, dinhhuong-co-dau-da-dau-1k2.jpg) upload (shown as named placeholders).
 - [ ] CV download file — waiting for user’s PDF; link is /cv.pdf.
