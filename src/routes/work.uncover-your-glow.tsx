@@ -19,6 +19,36 @@ export const Route = createFileRoute("/work/uncover-your-glow")({
   component: Page,
 });
 
+const promotionImages = [
+  caseImage(
+    "glow-logo.jpg",
+    "Glow MAKEUP brand logo with a makeup brush forming the letter l",
+  ),
+  caseImage(
+    "glow-fanpage.jpg",
+    "Uncover Your Glow Facebook page with 161 likes and 165 followers",
+  ),
+  caseImage(
+    "glow-teaser-post.jpg",
+    "Uncover Your Glow coming soon teaser Facebook post with 13 comments and 5 shares",
+  ),
+];
+
+const eventDayImages = [
+  caseImage(
+    "glow-speaker-demo.jpg",
+    "Makeup artist Pham Khang demonstrating techniques on a model during the workshop",
+  ),
+  caseImage(
+    "glow-participants.jpg",
+    "Participants practising makeup techniques at workshop tables with the event team guiding them",
+  ),
+  caseImage(
+    "glow-team-photo.jpg",
+    "Event team and participants posing with the Uncover Your Glow roll-up banner at check-in",
+  ),
+];
+
 const planningImages = [
   caseImage(
     "glow-team-roles.jpg",
@@ -69,6 +99,15 @@ function Page() {
           ]}
         />
       </CaseSection>
+      <CaseSection title="Promotion">
+        <Gallery images={promotionImages} />
+        <p className="mt-4 text-xs text-muted-foreground">
+          Event Facebook page: 161 likes · 165 followers. Teaser post: 13 comments · 5 shares.
+        </p>
+      </CaseSection>
+      <CaseSection title="Event day">
+        <Gallery images={eventDayImages} />
+      </CaseSection>
       <CaseSection title="Results">
         <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {glowResults.map((result) => (
@@ -85,6 +124,19 @@ function Page() {
           />
           <figcaption className="mt-3 text-xs text-muted-foreground">
             Final event KPI dashboard: targets and actual results.
+          </figcaption>
+        </figure>
+      </CaseSection>
+      <CaseSection title="After the event">
+        <figure className="screenshot-single">
+          <ImageSlot
+            image={caseImage(
+              "glow-recap-post.jpg",
+              "Uncover Your Glow recap Facebook post published 11 August 2025 with workshop photographs",
+            )}
+          />
+          <figcaption className="p-5 text-xs text-muted-foreground">
+            #RECAP post published on the event page after the workshop.
           </figcaption>
         </figure>
       </CaseSection>

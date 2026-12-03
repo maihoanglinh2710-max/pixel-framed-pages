@@ -13,5 +13,6 @@
 - [x] ISFM page and three writing-sample tabs; event-recap text ends where the uploaded brief was truncated.
 - [x] Uncover Your Glow page with supplied poster, planning documents, team structure and KPI evidence.
 - [ ] Remaining ISFM event-recap text and any further Glow brief details — waiting for the rest of the uploaded brief.
-- [ ] Remaining 8 images — waiting for the user's next upload; filenames were not included in the truncated brief.
+- [x] Uncover Your Glow images: seven supplied files placed (logo, page, teaser, demo, participants, team, recap); all twelve registered and tested.
+- [ ] Eighth Uncover Your Glow image — the message said eight but seven arrived; waiting for the missing file.
 - [ ] CV download file — waiting for user’s PDF; link is /cv.pdf.

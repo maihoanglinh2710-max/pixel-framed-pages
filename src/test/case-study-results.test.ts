@@ -15,4 +15,23 @@ describe("Case study results", () => {
       expect(file && uploadedImages.has(file)).toBe(true);
     }
   });
+
+  it("keeps every Uncover Your Glow image on an uploaded file", () => {
+    for (const file of [
+      "glow-poster-main.jpg",
+      "glow-team-roles.jpg",
+      "glow-timeline.jpg",
+      "glow-run-of-show.jpg",
+      "glow-kpi-chart.jpg",
+      "glow-logo.jpg",
+      "glow-fanpage.jpg",
+      "glow-teaser-post.jpg",
+      "glow-speaker-demo.jpg",
+      "glow-participants.jpg",
+      "glow-team-photo.jpg",
+      "glow-recap-post.jpg",
+    ]) {
+      expect(uploadedImages.has(file)).toBe(true);
+    }
+  });
 });

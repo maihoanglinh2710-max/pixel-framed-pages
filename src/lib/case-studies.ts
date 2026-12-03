@@ -31,6 +31,13 @@ export const uploadedImages = new Set([
   "glow-timeline.jpg",
   "glow-run-of-show.jpg",
   "glow-kpi-chart.jpg",
+  "glow-logo.jpg",
+  "glow-fanpage.jpg",
+  "glow-teaser-post.jpg",
+  "glow-speaker-demo.jpg",
+  "glow-participants.jpg",
+  "glow-team-photo.jpg",
+  "glow-recap-post.jpg",
 ]);
 
 export function caseImage(file: string, alt: string): GalleryImage {
