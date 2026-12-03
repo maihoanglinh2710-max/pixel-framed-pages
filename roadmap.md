@@ -9,5 +9,9 @@
 - [x] Eight pages with page-specific metadata and empty content sections.
 - [x] Reusable proof, stats, tools, notes and image lightbox.
 - [x] Verify desktop/mobile navigation and route coverage (8 tests passed; all pages opened without errors).
-- [x] Fanviet and Dinh Huong case studies built; 2 images pending (dinhhuong-boc-tach-1k3.jpg, dinhhuong-co-dau-da-dau-1k2.jpg) upload (shown as named placeholders).
+- [x] Fanviet and Dinh Huong case studies built with all supplied images.
+- [x] ISFM page and three writing-sample tabs; event-recap text ends where the uploaded brief was truncated.
+- [x] Uncover Your Glow page with supplied poster, planning documents, team structure and KPI evidence.
+- [ ] Remaining ISFM event-recap text and any further Glow brief details — waiting for the rest of the uploaded brief.
+- [ ] Remaining 8 images — waiting for the user's next upload; filenames were not included in the truncated brief.
 - [ ] CV download file — waiting for user’s PDF; link is /cv.pdf.

@@ -22,6 +22,15 @@ export const uploadedImages = new Set([
   "dinhhuong-cap-toc-hay-dai-han-2k.jpg",
   "dinhhuong-boc-tach-1k3.jpg",
   "dinhhuong-co-dau-da-dau-1k2.jpg",
+  "isfm-page-9k8.jpg",
+  "isfm-post-look-like-duo.jpg",
+  "isfm-post-be-giang-2026.jpg",
+  "isfm-post-khai-khoa-2026.jpg",
+  "glow-poster-main.jpg",
+  "glow-team-roles.jpg",
+  "glow-timeline.jpg",
+  "glow-run-of-show.jpg",
+  "glow-kpi-chart.jpg",
 ]);
 
 export function caseImage(file: string, alt: string): GalleryImage {
@@ -181,3 +190,62 @@ export const dinhHuongOther: readonly ProofItem[] = [
     ),
   },
 ];
+
+export type WritingSample = {
+  id: string;
+  label: string;
+  image: GalleryImage;
+  metric?: string;
+  text: string;
+};
+
+export const isfmWritingSamples: readonly WritingSample[] = [
+  {
+    id: "playful",
+    label: "Playful / trend",
+    image: caseImage(
+      "isfm-post-look-like-duo.jpg",
+      "ISFM Look like Duo Facebook post with a folding-phone visual",
+    ),
+    metric: "33 reactions · 1 comment · 1 share",
+    text: `📱 Look like Duo - Chọn 1 được 2 cùng ISFM
+Chỉ với 1 quyết định chọn học tại Viện Đào tạo Quốc tế, bạn sẽ ngay lập tức "unlock" đặc quyền kép cho tương lai sự nghiệp của mình:
+🥇 Học trường Công lập, Nhận bằng Quốc tế:
+Tận hưởng môi trường của đại học công lập uy tín (UFM) nhưng sở hữu bằng Cử nhân có giá trị toàn cầu do chính các đại học đối tác danh giá tại Anh, Mỹ, Pháp, Canada, Malaysia cấp.
+🥇 Học phí Việt Nam, Giáo trình Ngoại:
+Trải nghiệm 100% giáo trình nguyên bản từ nước ngoài với mức chi phí tối ưu, đặc biệt nhà trường cam kết không tăng học phí trong suốt lộ trình 3 năm học.
+Một lựa chọn thông minh, nhân đôi bệ phóng vững chắc. Bạn đã sẵn sàng "Từ giảng đường bước ra thế giới" cùng ISFM chưa?`,
+  },
+  {
+    id: "emotional",
+    label: "Emotional / formal",
+    image: caseImage(
+      "isfm-post-be-giang-2026.jpg",
+      "ISFM Class of 2026 graduation Facebook post and ceremony photographs",
+    ),
+    text: `🎓 KHÉP LẠI MỘT CHẶNG ĐƯỜNG, MỞ RA MỘT THẾ GIỚI – NHÌN LẠI NHỮNG KHOẢNH KHẮC RỰC RỠ NHẤT CỦA CLASS OF 2026 🌟
+Khoảnh khắc bước lên bục danh dự và tự hào đón nhận tấm bằng tốt nghiệp trên tay cũng là lúc một chương thanh xuân tươi đẹp dưới mái trường UFM chính thức khép lại.
+Dưới ánh đèn sân khấu, chúng ta đã nhìn thấy những nụ cười rạng rỡ, những cái ôm thật chặt từ thầy cô, bè bạn, và cả những giọt nước mắt hạnh phúc lấp lánh trong mắt Quý Phụ huynh.
+"Stay hungry. Stay foolish. Stay curious."
+"From this classroom, step into the world."`,
+  },
+  {
+    id: "event-recap",
+    label: "Event recap",
+    image: caseImage(
+      "isfm-post-khai-khoa-2026.jpg",
+      "ISFM 2026 opening ceremony recap Facebook post",
+    ),
+    metric: "47 reactions · 4 shares",
+    text: `[RECAP] LỄ KHAI KHÓA ISFM 2026: NƠI HÀNH TRÌNH BƯỚC RA THẾ GIỚI BẮT ĐẦU 🎓✨
+Ngay từ sớm, cả hội trường đã được lấp đầy bởi sự háo hức và những nụ cười rạng rỡ của các bạn tân sinh viên…
+🚀 Bật mí nho nhỏ: Những khoảnh khắc bùng nổ vinh danh các cá nhân xuất sắc nhất vinh dự nhận Học bổng Đầu vào sẽ được ISFM "giữ sóng" và công bố trong một bài viết vinh danh đặc biệt tiếp theo.`,
+  },
+];
+
+export const glowResults = [
+  { number: "28", label: "attendees, from 30 registrations" },
+  { number: "9.6/10", label: "participant satisfaction" },
+  { number: "92%", label: "check-in rate" },
+  { number: "4", label: "working teams coordinated" },
+] as const;
