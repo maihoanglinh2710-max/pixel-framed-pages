@@ -38,6 +38,16 @@ export const uploadedImages = new Set([
   "glow-participants.jpg",
   "glow-team-photo.jpg",
   "glow-recap-post.jpg",
+  "ailab-phamkhang-cover.jpg",
+  "ailab-phamkhang-chapter1.jpg",
+  "ailab-phamkhang-angles.jpg",
+  "ailab-phamkhang-skin.jpg",
+  "ailab-phamkhang-foundation-errors.jpg",
+  "ailab-powernap-infographic.jpg",
+  "ailab-powernap-app-ui.jpg",
+  "ailab-minhlong-concept.jpg",
+  "ailab-minhlong-before-after.jpg",
+  "duee-hero.jpg",
 ]);
 
 export function caseImage(file: string, alt: string): GalleryImage {

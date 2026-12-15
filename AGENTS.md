@@ -38,3 +38,4 @@ use the editor.
 - Keep project navigation and reusable page metadata in src/lib/portfolio.ts so project links and social metadata stay consistent.
 - Use shared page layouts and proof components with optional content so unpublished case studies remain empty without invented claims.
 - Keep Home project summaries, metrics and tools in src/lib/home-content.ts, with concrete metric tests to prevent attribution drift.
+- Keep AI Lab and Builder content in src/lib/ai-builder-content.ts so image order, project attribution and pending assets stay consistent across pages and tests.
