@@ -60,7 +60,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
               </Link>
             ))}
             <Button variant="cv" asChild>
-              <a href="/cv.pdf" download>
+              <a href="/cv.pdf" target="_blank" rel="noopener noreferrer">
                 <Download />
                 Download CV
               </a>
@@ -112,7 +112,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
               </Link>
             ))}
             <Button variant="cv" asChild>
-              <a href="/cv.pdf" download>
+              <a href="/cv.pdf" target="_blank" rel="noopener noreferrer">
                 <Download />
                 Download CV
               </a>

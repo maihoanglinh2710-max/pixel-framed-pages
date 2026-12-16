@@ -1,16 +1,25 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowDown, ArrowUpRight, Download, Clapperboard, Sparkles, Blocks } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import {
+  PortfolioNotFound,
+  PortfolioRouteError,
+} from "@/components/portfolio/page-layouts";
 import { StatCard, ToolChips } from "@/components/portfolio/proof-components";
+import { getRequestOrigin } from "@/lib/origin.functions";
 import { portfolioHead } from "@/lib/portfolio";
 import { homeStats, selectedWork, toolkit } from "@/lib/home-content";
 
 export const Route = createFileRoute("/")({
-  head: () =>
+  loader: async () => ({ origin: await getRequestOrigin() }),
+  head: ({ loaderData }) =>
     portfolioHead(
       "Marketing & AI Portfolio",
       "Mai Hoang Linh, a final-year Marketing student in Ho Chi Minh City, working with AI as her main creative tool. Explore her work, AI Lab, and builder projects.",
+      loaderData?.origin,
     ),
+  errorComponent: PortfolioRouteError,
+  notFoundComponent: PortfolioNotFound,
   component: Index,
 });
 
@@ -36,7 +45,7 @@ function Index() {
               </a>
             </Button>
             <Button variant="editorial" asChild>
-              <a href="/cv.pdf" download>
+              <a href="/cv.pdf" target="_blank" rel="noopener noreferrer">
                 <Download />
                 Download CV
               </a>
@@ -47,7 +56,7 @@ function Index() {
           <img
             src="/images/about-profile.jpg"
             alt="Portrait of Mai Hoang Linh in a black shirt"
-            loading="lazy"
+            fetchPriority="high"
             width={746}
             height={1000}
           />

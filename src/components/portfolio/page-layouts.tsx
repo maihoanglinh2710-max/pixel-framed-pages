@@ -2,6 +2,28 @@ import type { ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowLeft } from "lucide-react";
 
+export function PortfolioRouteError() {
+  return (
+    <section className="empty-section" aria-labelledby="portfolio-error-title">
+      <h1 id="portfolio-error-title">This page didn't load</h1>
+      <Link to="/" className="text-link">
+        Return home
+      </Link>
+    </section>
+  );
+}
+
+export function PortfolioNotFound() {
+  return (
+    <section className="empty-section" aria-labelledby="portfolio-not-found-title">
+      <h1 id="portfolio-not-found-title">Page not found</h1>
+      <Link to="/" className="text-link">
+        Return home
+      </Link>
+    </section>
+  );
+}
+
 export function EmptySection({ title }: { title: string }) {
   return (
     <section className="empty-section scroll-reveal" aria-label={title}>

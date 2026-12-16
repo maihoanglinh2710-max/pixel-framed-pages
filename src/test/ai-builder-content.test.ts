@@ -37,7 +37,7 @@ describe("AI Lab and Builder assets", () => {
     expect(uploadedImages.has(fileName(dueeFeatures[0]?.image.src ?? ""))).toBe(true);
   });
 
-  it("keeps only the remaining Duee learning-loop image as a named placeholder", () => {
+  it("has no remaining AI Lab or Builder placeholders", () => {
     const allImages = [
       ...phamKhangPages,
       ...productConcepts.flatMap((concept) => concept.images),
@@ -48,6 +48,6 @@ describe("AI Lab and Builder assets", () => {
     ];
     const missing = allImages.filter((image) => image.pending);
 
-    expect(missing.map((image) => fileName(image.src))).toEqual(["duee-how-it-works.jpg"]);
+    expect(missing.map((image) => fileName(image.src))).toEqual([]);
   });
 });

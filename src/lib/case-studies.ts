@@ -55,7 +55,9 @@ export const uploadedImages = new Set([
   "duee-exam-screen.jpg",
   "duee-my-mistakes.jpg",
   "duee-flashcard.jpg",
+  "duee-how-it-works.jpg",
   "duee-hero.jpg",
+  "about-scholarship-award.jpg",
 ]);
 
 export function caseImage(file: string, alt: string): GalleryImage {

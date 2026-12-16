@@ -36,6 +36,7 @@ use the editor.
 - Keep shared navigation and footer in the root's SiteShell around Outlet so every content page shares the same layout.
 - Define editorial styles and semantic color tokens in src/styles.css; use Button variants for interactive controls to keep the design consistent.
 - Keep project navigation and reusable page metadata in src/lib/portfolio.ts so project links and social metadata stay consistent.
+- Build absolute social-image URLs with the request origin from src/lib/origin.functions.ts so previews and published hosts share the correct metadata.
 - Use shared page layouts and proof components with optional content so unpublished case studies remain empty without invented claims.
 - Keep Home project summaries, metrics and tools in src/lib/home-content.ts, with concrete metric tests to prevent attribution drift.
 - Keep AI Lab and Builder content in src/lib/ai-builder-content.ts so image order, project attribution and pending assets stay consistent across pages and tests.
