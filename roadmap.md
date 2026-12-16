@@ -18,4 +18,5 @@
 - [ ] CV download file — waiting for user’s PDF; link is /cv.pdf.
 - [x] Build AI Lab and Builder with the first nine new images and named placeholders for missing assets.
 - [x] Verify page-flip controls, lightboxes, live link, placeholders, 20 tests and desktop/mobile layouts.
-- [ ] Remaining AI Lab and Builder images — waiting for ailab-minhlong-app.jpg, ailab-crystaljade-blueprint.jpg, both blurred portrait files, duee-logo.jpg, three Duee feature screenshots and duee-how-it-works.jpg.
+- [x] Add the eight newly supplied AI Lab and Builder images; the repeated Duee hero upload matched the existing file.
+- [ ] Final AI Lab and Builder image — waiting for duee-how-it-works.jpg.

@@ -47,6 +47,14 @@ export const uploadedImages = new Set([
   "ailab-powernap-app-ui.jpg",
   "ailab-minhlong-concept.jpg",
   "ailab-minhlong-before-after.jpg",
+  "ailab-minhlong-app.jpg",
+  "ailab-crystaljade-blueprint.jpg",
+  "ailab-portrait-before-blurred.jpg",
+  "ailab-portrait-after-blurred.jpg",
+  "duee-logo.jpg",
+  "duee-exam-screen.jpg",
+  "duee-my-mistakes.jpg",
+  "duee-flashcard.jpg",
   "duee-hero.jpg",
 ]);
 

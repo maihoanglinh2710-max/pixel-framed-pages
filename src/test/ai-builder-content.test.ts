@@ -37,18 +37,7 @@ describe("AI Lab and Builder assets", () => {
     expect(uploadedImages.has(fileName(dueeFeatures[0]?.image.src ?? ""))).toBe(true);
   });
 
-  it("shows a named placeholder for each of the nine missing images", () => {
-    const expectedMissing = new Set([
-      "ailab-minhlong-app.jpg",
-      "ailab-crystaljade-blueprint.jpg",
-      "ailab-portrait-before-blurred.jpg",
-      "ailab-portrait-after-blurred.jpg",
-      "duee-logo.jpg",
-      "duee-exam-screen.jpg",
-      "duee-my-mistakes.jpg",
-      "duee-flashcard.jpg",
-      "duee-how-it-works.jpg",
-    ]);
+  it("keeps only the remaining Duee learning-loop image as a named placeholder", () => {
     const allImages = [
       ...phamKhangPages,
       ...productConcepts.flatMap((concept) => concept.images),
@@ -57,12 +46,8 @@ describe("AI Lab and Builder assets", () => {
       ...dueeFeatures.map((feature) => feature.image),
       dueeHowItWorks,
     ];
-    const missing = allImages.filter((image) => expectedMissing.has(fileName(image.src)));
+    const missing = allImages.filter((image) => image.pending);
 
-    expect(missing).toHaveLength(expectedMissing.size);
-    for (const image of missing) {
-      expect(image.pending).toBe(true);
-      expect(fileName(image.src)).not.toBe("");
-    }
+    expect(missing.map((image) => fileName(image.src))).toEqual(["duee-how-it-works.jpg"]);
   });
 });
