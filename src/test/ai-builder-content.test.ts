@@ -6,6 +6,7 @@ import {
   phamKhangPages,
   portraitImages,
   productConcepts,
+  topikScreenshots,
 } from "@/lib/ai-builder-content";
 import { uploadedImages } from "@/lib/case-studies";
 
@@ -37,11 +38,21 @@ describe("AI Lab and Builder assets", () => {
     expect(uploadedImages.has(fileName(dueeFeatures[0]?.image.src ?? ""))).toBe(true);
   });
 
+  it("keeps the four TOPIK II screens in learning-flow order", () => {
+    expect(topikScreenshots.map((image) => fileName(image.src))).toEqual([
+      "topik-daily-dashboard.png",
+      "topik-vocabulary-practice.png",
+      "topik-reading-practice.png",
+      "topik-writing-practice.png",
+    ]);
+  });
+
   it("has no remaining AI Lab or Builder placeholders", () => {
     const allImages = [
       ...phamKhangPages,
       ...productConcepts.flatMap((concept) => concept.images),
       ...portraitImages,
+      ...topikScreenshots,
       dueeLogo,
       ...dueeFeatures.map((feature) => feature.image),
       dueeHowItWorks,

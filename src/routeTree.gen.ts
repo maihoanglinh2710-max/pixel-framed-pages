@@ -16,6 +16,7 @@ import { Route as BuilderRouteImport } from './routes/builder'
 import { Route as WorkDinhHuongRouteImport } from './routes/work.dinh-huong'
 import { Route as WorkFanvietRouteImport } from './routes/work.fanviet'
 import { Route as WorkIsfmRouteImport } from './routes/work.isfm'
+import { Route as WorkMotOMoiNgayRouteImport } from './routes/work.mot-o-moi-ngay'
 import { Route as WorkUncoverYourGlowRouteImport } from './routes/work.uncover-your-glow'
 
 const IndexRoute = IndexRouteImport.update({
@@ -53,6 +54,11 @@ const WorkIsfmRoute = WorkIsfmRouteImport.update({
   path: '/work/isfm',
   getParentRoute: () => rootRouteImport,
 } as any)
+const WorkMotOMoiNgayRoute = WorkMotOMoiNgayRouteImport.update({
+  id: '/work/mot-o-moi-ngay',
+  path: '/work/mot-o-moi-ngay',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const WorkUncoverYourGlowRoute = WorkUncoverYourGlowRouteImport.update({
   id: '/work/uncover-your-glow',
   path: '/work/uncover-your-glow',
@@ -67,6 +73,7 @@ export interface FileRoutesByFullPath {
   '/work/dinh-huong': typeof WorkDinhHuongRoute
   '/work/fanviet': typeof WorkFanvietRoute
   '/work/isfm': typeof WorkIsfmRoute
+  '/work/mot-o-moi-ngay': typeof WorkMotOMoiNgayRoute
   '/work/uncover-your-glow': typeof WorkUncoverYourGlowRoute
 }
 export interface FileRoutesByTo {
@@ -77,6 +84,7 @@ export interface FileRoutesByTo {
   '/work/dinh-huong': typeof WorkDinhHuongRoute
   '/work/fanviet': typeof WorkFanvietRoute
   '/work/isfm': typeof WorkIsfmRoute
+  '/work/mot-o-moi-ngay': typeof WorkMotOMoiNgayRoute
   '/work/uncover-your-glow': typeof WorkUncoverYourGlowRoute
 }
 export interface FileRoutesById {
@@ -88,6 +96,7 @@ export interface FileRoutesById {
   '/work/dinh-huong': typeof WorkDinhHuongRoute
   '/work/fanviet': typeof WorkFanvietRoute
   '/work/isfm': typeof WorkIsfmRoute
+  '/work/mot-o-moi-ngay': typeof WorkMotOMoiNgayRoute
   '/work/uncover-your-glow': typeof WorkUncoverYourGlowRoute
 }
 export interface FileRouteTypes {
@@ -100,6 +109,7 @@ export interface FileRouteTypes {
     | '/work/dinh-huong'
     | '/work/fanviet'
     | '/work/isfm'
+    | '/work/mot-o-moi-ngay'
     | '/work/uncover-your-glow'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -110,6 +120,7 @@ export interface FileRouteTypes {
     | '/work/dinh-huong'
     | '/work/fanviet'
     | '/work/isfm'
+    | '/work/mot-o-moi-ngay'
     | '/work/uncover-your-glow'
   id:
     | '__root__'
@@ -120,6 +131,7 @@ export interface FileRouteTypes {
     | '/work/dinh-huong'
     | '/work/fanviet'
     | '/work/isfm'
+    | '/work/mot-o-moi-ngay'
     | '/work/uncover-your-glow'
   fileRoutesById: FileRoutesById
 }
@@ -131,6 +143,7 @@ export interface RootRouteChildren {
   WorkDinhHuongRoute: typeof WorkDinhHuongRoute
   WorkFanvietRoute: typeof WorkFanvietRoute
   WorkIsfmRoute: typeof WorkIsfmRoute
+  WorkMotOMoiNgayRoute: typeof WorkMotOMoiNgayRoute
   WorkUncoverYourGlowRoute: typeof WorkUncoverYourGlowRoute
 }
 
@@ -185,6 +198,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WorkIsfmRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/work/mot-o-moi-ngay': {
+      id: '/work/mot-o-moi-ngay'
+      path: '/work/mot-o-moi-ngay'
+      fullPath: '/work/mot-o-moi-ngay'
+      preLoaderRoute: typeof WorkMotOMoiNgayRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/work/uncover-your-glow': {
       id: '/work/uncover-your-glow'
       path: '/work/uncover-your-glow'
@@ -203,6 +223,7 @@ const rootRouteChildren: RootRouteChildren = {
   WorkDinhHuongRoute: WorkDinhHuongRoute,
   WorkFanvietRoute: WorkFanvietRoute,
   WorkIsfmRoute: WorkIsfmRoute,
+  WorkMotOMoiNgayRoute: WorkMotOMoiNgayRoute,
   WorkUncoverYourGlowRoute: WorkUncoverYourGlowRoute,
 }
 export const routeTree = rootRouteImport

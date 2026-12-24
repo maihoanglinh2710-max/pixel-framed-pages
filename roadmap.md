@@ -20,3 +20,4 @@
 - [x] Verify page-flip controls, lightboxes, live link, placeholders, 20 tests and desktop/mobile layouts.
 - [x] Add the eight newly supplied AI Lab and Builder images; the repeated Duee hero upload matched the existing file.
 - [ ] Final AI Lab and Builder image — waiting for duee-how-it-works.jpg.
+- [x] Add the TOPIK II Study App card and case study with four supplied screenshots; verify navigation, gallery, live link and mobile layout.

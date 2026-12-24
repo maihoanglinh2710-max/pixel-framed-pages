@@ -62,9 +62,15 @@ export function CaseStudyLayout({
 }: {
   title: string;
   subtitle?: string;
-  meta?: Partial<Record<"Role" | "Period" | "Platforms" | "Tools", string>>;
+  meta?: Partial<Record<"Role" | "Period" | "Date" | "Platforms" | "Tools", string>>;
   children?: ReactNode;
 }) {
+  const metaLabels = [
+    "Role",
+    meta?.Date === undefined ? "Period" : "Date",
+    "Platforms",
+    "Tools",
+  ] as const;
   return (
     <>
       <header className="page-heading reveal">
@@ -80,7 +86,7 @@ export function CaseStudyLayout({
         )}
       </header>
       <dl className="meta-row">
-        {(["Role", "Period", "Platforms", "Tools"] as const).map((label) => (
+        {metaLabels.map((label) => (
           <div key={label}>
             <dt>{label}</dt>
             <dd>{meta?.[label] ?? ""}</dd>

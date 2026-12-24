@@ -1,3 +1,8 @@
+import type { GalleryImage } from "@/components/portfolio/proof-components";
+import topikDailyDashboard from "@/assets/topik-daily-dashboard.png.asset.json";
+import topikReadingPractice from "@/assets/topik-reading-practice.png.asset.json";
+import topikVocabularyPractice from "@/assets/topik-vocabulary-practice.png.asset.json";
+import topikWritingPractice from "@/assets/topik-writing-practice.png.asset.json";
 import { caseImage } from "@/lib/case-studies";
 
 export const aiWorkflow = [
@@ -141,3 +146,42 @@ export const dueeHowItWorks = caseImage(
   "duee-how-it-works.jpg",
   "Duee Academy learning loop: teacher assigns, student practises, mistakes are saved and weak areas are re-taught",
 );
+
+export const topikProject = {
+  title: "Một ô mỗi ngày – TOPIK II Study App",
+  tag: "AI Builder · Personal project",
+  description:
+    "A mobile-friendly web app I built with Claude to practise for TOPIK II (levels 3–4) every day.",
+  path: "/work/mot-o-moi-ngay",
+} as const;
+
+export const topikScreenshots: readonly GalleryImage[] = [
+  {
+    src: topikDailyDashboard.url,
+    alt: "Một ô mỗi ngày daily dashboard with a Korean manuscript grid and three daily practice tasks",
+    caption: "Daily dashboard",
+    width: 1116,
+    height: 1176,
+  },
+  {
+    src: topikVocabularyPractice.url,
+    alt: "TOPIK II vocabulary practice with flashcards, sentence patterns and personal notes",
+    caption: "Vocabulary and sentence practice",
+    width: 1064,
+    height: 1420,
+  },
+  {
+    src: topikReadingPractice.url,
+    alt: "TOPIK II reading practice organised by question type with exam questions and answer choices",
+    caption: "Reading practice by question type",
+    width: 1102,
+    height: 1416,
+  },
+  {
+    src: topikWritingPractice.url,
+    alt: "TOPIK II writing practice with an exam prompt, timing options and a manuscript-style answer area",
+    caption: "Writing practice for questions 51–54",
+    width: 1090,
+    height: 1422,
+  },
+];

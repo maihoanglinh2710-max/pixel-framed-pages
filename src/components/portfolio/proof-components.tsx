@@ -3,7 +3,14 @@ import * as Dialog from "@radix-ui/react-dialog";
 import { ArrowLeft, ArrowRight, ArrowUpRight, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
-export type GalleryImage = { src: string; alt: string; caption?: string; pending?: boolean };
+export type GalleryImage = {
+  src: string;
+  alt: string;
+  caption?: string;
+  pending?: boolean;
+  width?: number;
+  height?: number;
+};
 
 export function ImageSlot({ image, className = "" }: { image: GalleryImage; className?: string }) {
   if (image.pending)
@@ -20,6 +27,8 @@ export function ImageSlot({ image, className = "" }: { image: GalleryImage; clas
     <img
       src={image.src}
       alt={image.alt}
+      width={image.width}
+      height={image.height}
       loading="lazy"
       className={`h-auto w-full object-contain ${className}`}
     />

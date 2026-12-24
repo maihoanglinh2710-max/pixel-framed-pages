@@ -19,6 +19,7 @@ describe("App routing", () => {
     "/work/dinh-huong",
     "/work/isfm",
     "/work/uncover-your-glow",
+    "/work/mot-o-moi-ngay",
     "/ai-lab",
     "/builder",
     "/about",

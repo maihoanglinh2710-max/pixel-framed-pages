@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import {
   CaseSection,
   Gallery,
@@ -6,12 +6,14 @@ import {
   PageFlipGallery,
   ToolChips,
 } from "@/components/portfolio/proof-components";
+import { Button } from "@/components/ui/button";
 import {
   aiToolkit,
   aiWorkflow,
   phamKhangPages,
   portraitImages,
   productConcepts,
+  topikProject,
 } from "@/lib/ai-builder-content";
 import { portfolioHead } from "@/lib/portfolio";
 
@@ -57,6 +59,17 @@ function Page() {
           <ToolChips tools={["Gemini", "ChatGPT", "Claude", "Canva Pro"]} />
           <PageFlipGallery images={phamKhangPages} label="PhamKhang course book pages" />
           <Note>Shared with the permission of makeup artist Pham Khang.</Note>
+        </article>
+      </CaseSection>
+
+      <CaseSection title="Projects">
+        <article className="concept-card">
+          <p className="project-kicker">{topikProject.tag}</p>
+          <h3 className="mt-3">{topikProject.title}</h3>
+          <p>{topikProject.description}</p>
+          <Button variant="editorial" asChild className="mt-6">
+            <Link to={topikProject.path}>View case study</Link>
+          </Button>
         </article>
       </CaseSection>
 
