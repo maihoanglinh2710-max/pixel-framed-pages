@@ -163,7 +163,7 @@ function Page() {
             <ArrowUpRight />
           </a>
           <Button variant="editorial" asChild>
-            <a href="/cv.pdf" target="_blank" rel="noopener noreferrer">
+            <a href="https://drive.google.com/file/d/1dAXgWt70_PP44xOLcxLsKwbBZuSJXGmG/view?usp=sharing" target="_blank" rel="noopener noreferrer">
               <Download />
               Download CV
             </a>
