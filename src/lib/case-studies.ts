@@ -72,7 +72,7 @@ export const fanvietTikTok: readonly ProofItem[] = [
     metric: "107.9K views",
     image: caseImage(
       "fanviet-tt-anh-trai-say-hi-107k.jpg",
-      "Fanviet TikTok clip Anh Trai Say Hi with 107.9K views",
+      "FansViet TikTok clip Anh Trai Say Hi with 107.9K views",
     ),
     url: "https://www.tiktok.com/@fansvietxinchao/video/7447424577099123976",
   },
@@ -81,7 +81,7 @@ export const fanvietTikTok: readonly ProofItem[] = [
     metric: "82K views",
     image: caseImage(
       "fanviet-tt-thoai-quen-thuoc-82k.jpg",
-      "Fanviet TikTok trend clip about familiar event lines with 82K views",
+      "FansViet TikTok trend clip about familiar event lines with 82K views",
     ),
     url: "https://www.tiktok.com/@fansvietxinchao/video/7697587844251995400",
   },
@@ -90,7 +90,7 @@ export const fanvietTikTok: readonly ProofItem[] = [
     metric: "34.2K views",
     image: caseImage(
       "fanviet-tt-mat-nham-mat-mo-34k.jpg",
-      "Fanviet TikTok clip from Mat Nham Mat Mo Day 3 in Hanoi with 34.2K views",
+      "FansViet TikTok clip from Mat Nham Mat Mo Day 3 in Hanoi with 34.2K views",
     ),
     url: "https://www.tiktok.com/@fansvietxinchao/video/7704717398896676104",
   },
@@ -99,7 +99,7 @@ export const fanvietTikTok: readonly ProofItem[] = [
     metric: "17K views",
     image: caseImage(
       "fanviet-tt-cam-on-fans-17k.jpg",
-      "Fanviet TikTok thank-you clip to fans with 17K views",
+      "FansViet TikTok thank-you clip to fans with 17K views",
     ),
     url: "https://www.tiktok.com/@fansvietxinchao/video/7702032443661995271",
   },
@@ -108,7 +108,7 @@ export const fanvietTikTok: readonly ProofItem[] = [
     metric: "6.6K views",
     image: caseImage(
       "fanviet-tt-mot-ngay-theo-chan-6k.jpg",
-      "Fanviet TikTok day-in-the-life clip with 6.6K views",
+      "FansViet TikTok day-in-the-life clip with 6.6K views",
     ),
   },
 ];
@@ -119,7 +119,7 @@ export const fanvietFacebook: readonly ProofItem[] = [
     metric: "121K views",
     image: caseImage(
       "fanviet-fb-truyen-thong-121k.jpg",
-      "Fanviet Facebook video about its tradition going global with 121K views",
+      "FansViet Facebook video about its tradition going global with 121K views",
     ),
     url: "https://www.facebook.com/share/v/1Zt9fq3tZ9/",
   },
@@ -128,7 +128,7 @@ export const fanvietFacebook: readonly ProofItem[] = [
     metric: "20K views",
     image: caseImage(
       "fanviet-fb-khoanh-khac-20k.jpg",
-      "Fanviet Facebook reel of cute moments with 20K views",
+      "FansViet Facebook reel of cute moments with 20K views",
     ),
     url: "https://www.facebook.com/share/r/1CZS63KbiV/",
   },
@@ -137,7 +137,7 @@ export const fanvietFacebook: readonly ProofItem[] = [
     metric: "6.4K reactions · 58 comments · 36 shares",
     image: caseImage(
       "fanviet-fb-dung-bao-gio-bo-cuoc.jpg",
-      "Fanviet Facebook video from the HIEUTHUHAI concert",
+      "FansViet Facebook video from the HIEUTHUHAI concert",
     ),
     url: "https://www.facebook.com/share/v/1FbKjDEdea/",
   },
@@ -146,13 +146,13 @@ export const fanvietFacebook: readonly ProofItem[] = [
     metric: "1.3K reactions · 23 shares",
     image: caseImage(
       "fanviet-fb-post-mat-nham-mat-mo.jpg",
-      "Fanviet Facebook post for HIEUTHUHAI Mat Nham Mat Mo Day 3",
+      "FansViet Facebook post for HIEUTHUHAI Mat Nham Mat Mo Day 3",
     ),
   },
   {
     title: "Post: Đằng sau một sự kiện chỉn chu…",
     metric: "183 reactions",
-    image: caseImage("fanviet-fb-post-thiet-bi.jpg", "Fanviet Facebook post about event equipment"),
+    image: caseImage("fanviet-fb-post-thiet-bi.jpg", "FansViet Facebook post about event equipment"),
   },
 ];
 
