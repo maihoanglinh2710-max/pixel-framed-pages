@@ -1,5 +1,11 @@
+import topikAsset from "@/assets/topik-daily-dashboard.png.asset.json";
+
+const asset = topikAsset as unknown as { url?: string; src?: string } | string;
+const topikImage =
+  typeof asset === "string" ? asset : asset.url ?? asset.src ?? "";
+
 export const homeStats = [
-  { number: "121K", label: "followers on the Fanviet page I create content for" },
+  { number: "121K", label: "followers on the FansViet page I create content for" },
   { number: "107.9K", label: "views on my top TikTok clip" },
   { number: "35K", label: "views on my top AI-scripted beauty video" },
   { number: "9.8K", label: "followers on the ISFM page I co-founded" },
@@ -7,11 +13,19 @@ export const homeStats = [
 
 export const selectedWork = [
   {
-    title: "Fanviet",
+    title: "Một ô mỗi ngày – TOPIK II Study App",
+    description: "Korean study app built with Claude",
+    metric: "Live · phone + laptop sync",
+    image: topikImage,
+    alt: "TOPIK II study app daily dashboard with flashcards and reading practice",
+    path: "/work/mot-o-moi-ngay",
+  },
+  {
+    title: "FansViet",
     description: "Content for an event staffing brand",
     metric: "107.9K views",
     image: "fanviet-tt-anh-trai-say-hi-107k.jpg",
-    alt: "Fanviet’s Anh Trai Say Hi TikTok clip showing the event crowd and 107.9K views",
+    alt: "FansViet’s Anh Trai Say Hi TikTok clip showing the event crowd and 107.9K views",
     path: "/work/fanviet",
   },
   {
@@ -54,7 +68,7 @@ export const selectedWork = [
     alt: "Duee Academy English learning website showing its Vietnamese welcome page and learning dashboard",
     path: "/builder",
   },
-] as const;
+];
 
 export const toolkit = [
   "ChatGPT",
