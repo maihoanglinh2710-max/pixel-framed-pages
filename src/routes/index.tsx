@@ -10,6 +10,9 @@ import { getRequestOrigin } from "@/lib/origin.functions";
 import { portfolioHead } from "@/lib/portfolio";
 import { homeStats, selectedWork, toolkit } from "@/lib/home-content";
 
+const imgSrc = (image: string) =>
+  image.startsWith("http") || image.startsWith("/") ? image : `/images/${image}`;
+
 export const Route = createFileRoute("/")({
   loader: async () => ({ origin: await getRequestOrigin() }),
   head: ({ loaderData }) =>
@@ -78,7 +81,7 @@ function Index() {
             <p>Scripts, short videos and posts that grow pages.</p>
             <div className="hiring-links">
               <Link to="/work/fanviet" className="text-link">
-                Fanviet
+                FansViet
                 <ArrowUpRight />
               </Link>
               <Link to="/work/dinh-huong" className="text-link">
@@ -100,6 +103,10 @@ function Index() {
                 AI Lab
                 <ArrowUpRight />
               </Link>
+              <Link to="/work/mot-o-moi-ngay" className="text-link">
+                TOPIK II Study App
+                <ArrowUpRight />
+              </Link>
             </div>
           </article>
           <article className="hiring-card">
@@ -118,17 +125,19 @@ function Index() {
       <section id="selected-work" className="work-section">
         <div className="section-heading">
           <h2>Selected work</h2>
-          <span className="text-xs text-muted-foreground">01 — 06</span>
+          <span className="text-xs text-muted-foreground">
+            01 — {String(selectedWork.length).padStart(2, "0")}
+          </span>
         </div>
         <div className="work-grid">
           {selectedWork.map((project) => (
             <Link
               to={project.path}
-              key={project.path}
+              key={project.path + project.title}
               className="work-card project-card scroll-reveal"
             >
               <div className="project-image">
-                <img src={`/images/${project.image}`} alt={project.alt} loading="lazy" />
+                <img src={imgSrc(project.image)} alt={project.alt} loading="lazy" />
               </div>
               <div className="project-caption">
                 <span className="metric-badge">{project.metric}</span>
