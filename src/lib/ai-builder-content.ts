@@ -1,208 +1,187 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowDown, ArrowUpRight } from "lucide-react";
-import { CaseSection, ImageSlot, Observation } from "@/components/portfolio/proof-components";
-import { Button } from "@/components/ui/button";
-import {
-  dueeFeatures,
-  dueeHowItWorks,
-  dueeLogo,
-  topikScreenshots,
-} from "@/lib/ai-builder-content";
-import { portfolioHead } from "@/lib/portfolio";
+import type { GalleryImage } from "@/components/portfolio/proof-components";
+import topikDailyDashboard from "@/assets/topik-daily-dashboard.png.asset.json";
+import topikReadingPractice from "@/assets/topik-reading-practice.png.asset.json";
+import topikVocabularyPractice from "@/assets/topik-vocabulary-practice.png.asset.json";
+import topikWritingPractice from "@/assets/topik-writing-practice.png.asset.json";
+import { caseImage } from "@/lib/case-studies";
 
-const topikFeatures = [
+export const aiWorkflow = [
+  "Idea",
+  "Prompt",
+  "Generate many options",
+  "Pick the best",
+  "Refine by hand in Canva Pro or Photoshop",
+] as const;
+
+export const phamKhangPages = [
+  caseImage(
+    "ailab-phamkhang-cover.jpg",
+    "PhamKhang Makeup Class advanced makeup education course book cover",
+  ),
+  caseImage(
+    "ailab-phamkhang-chapter1.jpg",
+    "PhamKhang Makeup Class course book opening page for chapter one",
+  ),
+  caseImage(
+    "ailab-phamkhang-angles.jpg",
+    "PhamKhang Makeup Class lesson showing consistent model photographs across face angles",
+  ),
+  caseImage(
+    "ailab-phamkhang-skin.jpg",
+    "PhamKhang Makeup Class lesson about skin analysis with AI-generated model examples",
+  ),
+  caseImage(
+    "ailab-phamkhang-foundation-errors.jpg",
+    "PhamKhang Makeup Class lesson showing common foundation mistakes and corrections",
+  ),
+] as const;
+
+export const productConcepts = [
   {
-    problem: "I forget new words a few days after studying them.",
-    feature: "Daily flashcards with spaced repetition, plus a 5-minute quick review",
-    image: topikScreenshots[1],
+    title: "PowerNap backpack – team leader",
+    description: "A backpack that turns into a micro-rest station, plus its companion app UI.",
+    images: [
+      caseImage(
+        "ailab-powernap-infographic.jpg",
+        "PowerNap Edition backpack infographic explaining its transformation into a micro-rest station",
+      ),
+      caseImage(
+        "ailab-powernap-app-ui.jpg",
+        "PowerNap companion app interface for nap settings and smart backpack controls",
+      ),
+    ],
   },
   {
-    problem: "Answer keys only show the right option, so I never learn why the others are wrong.",
-    feature: "Every question translated, all 4 options explained, and the keywords that give the answer highlighted",
-    image: topikScreenshots[2],
+    title: "Health-Guard smart plate – individual project",
+    description:
+      "A ceramic plate concept with a sensor glaze, shown in use, plus an authenticity app.",
+    images: [
+      caseImage(
+        "ailab-minhlong-concept.jpg",
+        "Minh Long Health-Guard smart plate product concept and sensor-glaze features",
+      ),
+      caseImage(
+        "ailab-minhlong-before-after.jpg",
+        "Health-Guard plate before and after its sensor glaze detects toxins in a meal",
+      ),
+      caseImage(
+        "ailab-minhlong-app.jpg",
+        "Health-Guard authenticity app for checking a Minh Long ceramic plate",
+      ),
+    ],
   },
   {
-    problem: "Writing questions 51–54 feel impossible to start under time pressure.",
-    feature: "Writing practice with a timer, live word count and model sentence patterns",
-    image: topikScreenshots[3],
+    title: "Restaurant service blueprint – team project",
+    description: "The full customer journey with pain points, as one AI-assisted infographic.",
+    images: [
+      caseImage(
+        "ailab-crystaljade-blueprint.jpg",
+        "Crystal Jade restaurant service blueprint showing the customer journey and pain points",
+      ),
+    ],
+  },
+] as const;
+
+export const portraitImages = [
+  caseImage(
+    "ailab-portrait-before-blurred.jpg",
+    "Blurred casual snapshot before a free AI portrait edit for an older community member",
+  ),
+  caseImage(
+    "ailab-portrait-after-blurred.jpg",
+    "Blurred formal portrait after a free AI edit for an older community member",
+  ),
+] as const;
+
+export const aiToolkit = [
+  {
+    label: "Writing & thinking",
+    tools: ["ChatGPT", "Claude", "Gemini", "NotebookLM", "Google AI Studio"],
+  },
+  { label: "Images & video", tools: ["Google Flow", "CapCut AI", "Canva AI"] },
+  { label: "Finishing", tools: ["Canva Pro", "Photoshop", "CapCut"] },
+] as const;
+
+export const dueeLogo = caseImage(
+  "duee-logo.jpg",
+  "Duee Academy logo combining a letter D, graduation cap and curious cat",
+);
+
+export const dueeFeatures = [
+  {
+    problem: "Students open the app and don't know what to do",
+    feature: 'A "Today" dashboard with pending homework, deadlines and words to review',
+    image: caseImage(
+      "duee-hero.jpg",
+      "Duee Academy Today dashboard with pending homework, deadlines and vocabulary review",
+    ),
+  },
+  {
+    problem: "Practice doesn't feel like the real exam",
+    feature: "An exam-style reading screen with timer, progress bar and question map",
+    image: caseImage(
+      "duee-exam-screen.jpg",
+      "Duee Academy exam-style reading screen with timer, progress bar and question map",
+    ),
+  },
+  {
+    problem: "Students repeat the same mistakes",
+    feature: '"My Mistakes" groups every wrong answer by topic for focused review',
+    image: caseImage(
+      "duee-my-mistakes.jpg",
+      "Duee Academy My Mistakes screen grouping wrong answers by topic for focused review",
+    ),
+  },
+  {
+    problem: "Vocabulary doesn't stick",
+    feature: "Flashcards with 4 modes; words you miss come back sooner",
+    image: caseImage(
+      "duee-flashcard.jpg",
+      "Duee Academy vocabulary flashcards with four practice modes",
+    ),
+  },
+] as const;
+
+export const dueeHowItWorks = caseImage(
+  "duee-how-it-works.jpg",
+  "Duee Academy learning loop: teacher assigns, student practises, mistakes are saved and weak areas are re-taught",
+);
+
+export const topikProject = {
+  title: "Một ô mỗi ngày – TOPIK II Study App",
+  tag: "AI Builder · Personal project",
+  description:
+    "A mobile-friendly web app I built with Claude to practise for TOPIK II (levels 3–4) every day.",
+  path: "/work/mot-o-moi-ngay",
+} as const;
+
+export const topikScreenshots: readonly GalleryImage[] = [
+  {
+    src: topikDailyDashboard.url,
+    alt: "Một ô mỗi ngày daily dashboard with a Korean manuscript grid and three daily practice tasks",
+    caption: "Daily dashboard",
+    width: 1116,
+    height: 1176,
+  },
+  {
+    src: topikVocabularyPractice.url,
+    alt: "TOPIK II vocabulary practice with flashcards, sentence patterns and personal notes",
+    caption: "Vocabulary and sentence practice",
+    width: 1064,
+    height: 1420,
+  },
+  {
+    src: topikReadingPractice.url,
+    alt: "TOPIK II reading practice organised by question type with exam questions and answer choices",
+    caption: "Reading practice by question type",
+    width: 1102,
+    height: 1416,
+  },
+  {
+    src: topikWritingPractice.url,
+    alt: "TOPIK II writing practice with an exam prompt, timing options and a manuscript-style answer area",
+    caption: "Writing practice for questions 51–54",
+    width: 1090,
+    height: 1422,
   },
 ];
-
-export const Route = createFileRoute("/builder")({
-  head: () =>
-    portfolioHead(
-      "Builder",
-      "Product thinking and visual design for the TOPIK II study app, Duee Academy and Mai Hoang Linh’s AI-built portfolio.",
-    ),
-  component: Page,
-});
-
-function Page() {
-  return (
-    <>
-      <header className="page-heading reveal">
-        <p className="eyebrow">Ideas into projects</p>
-        <h1 className="page-title">Builder</h1>
-        <p className="page-subtitle">
-          I can't code yet – I build with AI, and I own the product thinking and the design.
-        </p>
-      </header>
-
-      <CaseSection title="Một ô mỗi ngày – TOPIK II study app (Korean)">
-        <div className="builder-card-heading">
-          <p className="project-kicker">Live · used daily</p>
-          <div className="flex flex-wrap gap-3">
-            <Button asChild>
-              <a
-                href="https://luminous-stardust-a9c98e.netlify.app"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Open the app
-                <ArrowUpRight />
-              </a>
-            </Button>
-            <Button variant="editorial" asChild>
-              <Link to="/work/mot-o-moi-ngay">
-                Read the case study
-                <ArrowUpRight />
-              </Link>
-            </Button>
-          </div>
-        </div>
-        <dl className="builder-meta">
-          <div>
-            <dt>Role</dt>
-            <dd>Product owner, designer and first user</dd>
-          </div>
-          <div>
-            <dt>Built with</dt>
-            <dd>Claude – every line of code written through prompts</dd>
-          </div>
-          <div>
-            <dt>Runs on</dt>
-            <dd>Phone + laptop, synced (Netlify, Firebase)</dd>
-          </div>
-        </dl>
-
-        <figure className="builder-how-it-works">
-          <ImageSlot
-            image={topikScreenshots[0]}
-            className="builder-feature-image"
-          />
-          <figcaption>
-            One screen a day: review cards, a reading set, a writing prompt – and a panda that
-            cheers or sulks.
-          </figcaption>
-        </figure>
-
-        <section className="problem-features" aria-label="TOPIK problem to feature">
-          <h3>Problem → Feature</h3>
-          <div className="problem-feature-list">
-            {topikFeatures.map((item) => (
-              <article className="problem-feature-row" key={item.problem}>
-                <div className="problem-feature-copy">
-                  <p className="problem-label">Problem</p>
-                  <p>{item.problem}</p>
-                  <ArrowDown aria-hidden="true" />
-                  <p className="problem-label">Feature</p>
-                  <h4>{item.feature}</h4>
-                </div>
-                <figure>
-                  <ImageSlot image={item.image} className="builder-feature-image" />
-                </figure>
-              </article>
-            ))}
-          </div>
-        </section>
-        <Observation>
-          <strong>My part:</strong> I decided what to build from my own study pain points, tested
-          every version on my phone, and kept asking for changes until it fit how I learn.
-        </Observation>
-      </CaseSection>
-
-      <CaseSection title="Duee Academy – English learning website for an English centre">
-        <div className="builder-card-heading">
-          <p className="project-kicker">In progress</p>
-          <Button asChild>
-            <a href="https://anhduee-academy.vercel.app/" target="_blank" rel="noopener noreferrer">
-              Visit live website
-              <ArrowUpRight />
-            </a>
-          </Button>
-        </div>
-        <dl className="builder-meta">
-          <div>
-            <dt>Role</dt>
-            <dd>Product & visual design owner</dd>
-          </div>
-          <div>
-            <dt>Built with</dt>
-            <dd>Claude, plus a developer friend for extra code</dd>
-          </div>
-          <div>
-            <dt>Pilot test</dt>
-            <dd>~10 students</dd>
-          </div>
-        </dl>
-
-        <div className="builder-story-grid">
-          <figure className="builder-logo-figure">
-            <ImageSlot image={dueeLogo} className="builder-logo-image" />
-            <figcaption>Approved Duee Academy logo</figcaption>
-          </figure>
-          <div>
-            <h3>Logo story</h3>
-            <p>
-              I briefed ChatGPT with the idea and generated many versions until the owner approved
-              this one: a D with a graduation cap and a curious cat.
-            </p>
-            <h3>My part</h3>
-            <p>
-              Visual identity, page layout, and deciding what each page should contain and in which
-              order.
-            </p>
-          </div>
-        </div>
-
-        <section className="problem-features" aria-label="Problem to feature">
-          <h3>Problem → Feature</h3>
-          <div className="problem-feature-list">
-            {dueeFeatures.map((item) => (
-              <article className="problem-feature-row" key={item.problem}>
-                <div className="problem-feature-copy">
-                  <p className="problem-label">Problem</p>
-                  <p>{item.problem}</p>
-                  <ArrowDown aria-hidden="true" />
-                  <p className="problem-label">Feature</p>
-                  <h4>{item.feature}</h4>
-                </div>
-                <figure>
-                  <ImageSlot image={item.image} className="builder-feature-image" />
-                </figure>
-              </article>
-            ))}
-          </div>
-        </section>
-
-        <figure className="builder-how-it-works">
-          <ImageSlot image={dueeHowItWorks} className="builder-feature-image" />
-          <figcaption>
-            Teacher assigns → student practises → mistakes saved → teacher re-teaches weak areas.
-          </figcaption>
-        </figure>
-        <Observation>
-          <strong>Next step:</strong> Collecting feedback from the pilot group to improve the next
-          version.
-        </Observation>
-      </CaseSection>
-
-      <CaseSection title="This portfolio">
-        <p className="project-detail-copy">
-          Built with Lovable from my own content plan and prompts – structure, copy and image
-          selection by me.
-        </p>
-      </CaseSection>
-    </>
-  );
-}
