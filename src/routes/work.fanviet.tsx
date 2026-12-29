@@ -13,7 +13,7 @@ import { portfolioHead } from "@/lib/portfolio";
 export const Route = createFileRoute("/work/fanviet")({
   head: () =>
     portfolioHead(
-      "Fanviet – Content for an event staffing brand",
+      "FansViet – Content for an event staffing brand",
       "Short videos and posts for a 121K-follower event staffing page, made on the ground at concerts and shows.",
     ),
   component: Page,
@@ -22,7 +22,7 @@ export const Route = createFileRoute("/work/fanviet")({
 function Page() {
   return (
     <CaseStudyLayout
-      title="Fanviet – Content for an event staffing brand"
+      title="FansViet – Content for an event staffing brand"
       subtitle="Short videos and posts for a 121K-follower page, made on the ground at concerts and shows."
       meta={{
         Role: "Content & Operations Collaborator (part-time)",
@@ -36,7 +36,7 @@ function Page() {
           <ImageSlot
             image={caseImage(
               "fanviet-fb-page-121k.jpg",
-              "Fanviet Facebook page with 121K followers",
+              "FansViet Facebook page with 121K followers",
             )}
           />
         </div>
@@ -44,14 +44,14 @@ function Page() {
           <ImageSlot
             image={caseImage(
               "fanviet-tiktok-channel-25k.jpg",
-              "Fanviet TikTok channel with 25K followers and 301.5K likes",
+              "FansViet TikTok channel with 25K followers and 301.5K likes",
             )}
           />
         </div>
       </div>
       <CaseSection title="Context">
         <p className="max-w-[760px] leading-relaxed">
-          Fanviet supplies event staff, security and equipment for concerts and shows across Vietnam
+          FansViet supplies event staff, security and equipment for concerts and shows across Vietnam
           – from Anh Trai Say Hi to HIEUTHUHAI’s ‘Mat Nham Mat Mo’ and My Tam’s ‘See The Light’. I
           joined as a per-show collaborator and grew into content and staff coordination.
         </p>
