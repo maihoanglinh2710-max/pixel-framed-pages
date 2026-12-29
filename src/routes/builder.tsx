@@ -1,168 +1,205 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowDown, ArrowUpRight, Download, Clapperboard, Sparkles, Blocks } from "lucide-react";
+import { ArrowDown, ArrowUpRight } from "lucide-react";
+import { CaseSection, ImageSlot, Observation } from "@/components/portfolio/proof-components";
 import { Button } from "@/components/ui/button";
 import {
-  PortfolioNotFound,
-  PortfolioRouteError,
-} from "@/components/portfolio/page-layouts";
-import { StatCard, ToolChips } from "@/components/portfolio/proof-components";
-import { getRequestOrigin } from "@/lib/origin.functions";
+  dueeFeatures,
+  dueeHowItWorks,
+  dueeLogo,
+  topikScreenshots,
+} from "@/lib/ai-builder-content";
 import { portfolioHead } from "@/lib/portfolio";
-import { homeStats, selectedWork, toolkit } from "@/lib/home-content";
 
-const imgSrc = (image: string) =>
-  image.startsWith("http") || image.startsWith("/") ? image : `/images/${image}`;
+const topikFeatures = [
+  {
+    problem: "I forget new words a few days after studying them.",
+    feature: "Daily flashcards with spaced repetition, plus a 5-minute quick review",
+    image: topikScreenshots[1],
+  },
+  {
+    problem: "Answer keys only show the right option, so I never learn why the others are wrong.",
+    feature: "Every question translated, all 4 options explained, and the keywords that give the answer highlighted",
+    image: topikScreenshots[2],
+  },
+  {
+    problem: "Writing questions 51–54 feel impossible to start under time pressure.",
+    feature: "Writing practice with a timer, live word count and model sentence patterns",
+    image: topikScreenshots[3],
+  },
+];
 
-export const Route = createFileRoute("/")({
-  loader: async () => ({ origin: await getRequestOrigin() }),
-  head: ({ loaderData }) =>
+export const Route = createFileRoute("/builder")({
+  head: () =>
     portfolioHead(
-      "Marketing & AI Portfolio",
-      "Mai Hoang Linh, a final-year Marketing student in Ho Chi Minh City, working with AI as her main creative tool. Explore her work, AI Lab, and builder projects.",
-      loaderData?.origin,
+      "Builder",
+      "Product thinking and visual design for the TOPIK II study app, Duee Academy and Mai Hoang Linh’s AI-built portfolio.",
     ),
-  errorComponent: PortfolioRouteError,
-  notFoundComponent: PortfolioNotFound,
-  component: Index,
+  component: Page,
 });
 
-function Index() {
+function Page() {
   return (
     <>
-      <header className="home-hero reveal">
-        <div className="hero-copy">
-          <p className="eyebrow">Mai Hoang Linh · Marketing × AI</p>
-          <h1 className="hero-headline">
-            I turn ideas into content with AI – from viral clips to working prototypes.
-          </h1>
-          <p className="hero-description">
-            Final-year Marketing student at UFM × HELP University (taught entirely in English). I
-            script and edit short videos, write for pages with up to 121K followers, design AI
-            visuals, and build small products with AI.
-          </p>
-          <div className="hero-actions">
-            <Button variant="cv" asChild>
-              <a href="#selected-work">
-                See my work
-                <ArrowDown />
+      <header className="page-heading reveal">
+        <p className="eyebrow">Ideas into projects</p>
+        <h1 className="page-title">Builder</h1>
+        <p className="page-subtitle">
+          I can't code yet – I build with AI, and I own the product thinking and the design.
+        </p>
+      </header>
+
+      <CaseSection title="Một ô mỗi ngày – TOPIK II study app (Korean)">
+        <div className="builder-card-heading">
+          <p className="project-kicker">Live · used daily</p>
+          <div className="flex flex-wrap gap-3">
+            <Button asChild>
+              <a
+                href="https://luminous-stardust-a9c98e.netlify.app"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Open the app
+                <ArrowUpRight />
               </a>
             </Button>
             <Button variant="editorial" asChild>
-              <a href="https://drive.google.com/file/d/1dAXgWt70_PP44xOLcxLsKwbBZuSJXGmG/view?usp=sharing" target="_blank" rel="noopener noreferrer">
-                <Download />
-                Download CV
-              </a>
+              <Link to="/work/mot-o-moi-ngay">
+                Read the case study
+                <ArrowUpRight />
+              </Link>
             </Button>
           </div>
         </div>
-        <figure className="hero-portrait">
-          <img
-            src="/images/about-profile.jpg"
-            alt="Portrait of Mai Hoang Linh in a black shirt"
-            fetchPriority="high"
-            width={746}
-            height={1000}
-          />
+        <dl className="builder-meta">
+          <div>
+            <dt>Role</dt>
+            <dd>Product owner, designer and first user</dd>
+          </div>
+          <div>
+            <dt>Built with</dt>
+            <dd>Claude – every line of code written through prompts</dd>
+          </div>
+          <div>
+            <dt>Runs on</dt>
+            <dd>Phone + laptop, synced (Netlify, Firebase)</dd>
+          </div>
+        </dl>
+
+        <figure className="builder-how-it-works">
+          <ImageSlot image={topikScreenshots[0]} className="builder-feature-image" />
+          <figcaption>
+            One screen a day: review cards, a reading set, a writing prompt – and a panda that
+            cheers or sulks.
+          </figcaption>
         </figure>
-      </header>
-      <section className="home-stats" aria-label="Portfolio results">
-        {homeStats.map((stat) => (
-          <StatCard key={stat.number} number={stat.number} label={stat.label} />
-        ))}
-      </section>
-      <section className="hiring-section scroll-reveal" aria-labelledby="hiring-heading">
-        <div className="section-heading">
-          <h2 id="hiring-heading">What are you hiring for?</h2>
-        </div>
-        <div className="hiring-grid">
-          <article className="hiring-card">
-            <Clapperboard className="hiring-icon" />
-            <h3>Content &amp; Social</h3>
-            <p>Scripts, short videos and posts that grow pages.</p>
-            <div className="hiring-links">
-              <Link to="/work/fanviet" className="text-link">
-                FansViet
-                <ArrowUpRight />
-              </Link>
-              <Link to="/work/dinh-huong" className="text-link">
-                Dinh Huong Make Up
-                <ArrowUpRight />
-              </Link>
-              <Link to="/work/isfm" className="text-link">
-                ISFM
-                <ArrowUpRight />
-              </Link>
-            </div>
-          </article>
-          <article className="hiring-card">
-            <Sparkles className="hiring-icon" />
-            <h3>AI Creative</h3>
-            <p>Prompt → generate → select → refine by hand.</p>
-            <div className="hiring-links">
-              <Link to="/ai-lab" className="text-link">
-                AI Lab
-                <ArrowUpRight />
-              </Link>
-            </div>
-          </article>
-          <article className="hiring-card">
-            <Blocks className="hiring-icon" />
-            <h3>AI Builder</h3>
-            <p>Products and prototypes built with AI.</p>
-            <div className="hiring-links">
-              <Link to="/builder" className="text-link">
-                Builder
-                <ArrowUpRight />
-              </Link>
-              <Link to="/work/mot-o-moi-ngay" className="text-link">
-                TOPIK II Study App
-                <ArrowUpRight />
-              </Link>
-            </div>
-          </article>
-        </div>
-      </section>
-      <section id="selected-work" className="work-section">
-        <div className="section-heading">
-          <h2>Selected work</h2>
-          <span className="text-xs text-muted-foreground">
-            01 — {String(selectedWork.length).padStart(2, "0")}
-          </span>
-        </div>
-        <div className="work-grid">
-          {selectedWork.map((project) => (
-            <Link
-              to={project.path}
-              key={project.path + project.title}
-              className="work-card project-card scroll-reveal"
-            >
-              <div className="project-image">
-                <img src={imgSrc(project.image)} alt={project.alt} loading="lazy" />
-              </div>
-              <div className="project-caption">
-                <span className="metric-badge">{project.metric}</span>
-                <div className="project-title-row">
-                  <h3>{project.title}</h3>
-                  <ArrowUpRight />
+
+        <section className="problem-features" aria-label="TOPIK problem to feature">
+          <h3>Problem → Feature</h3>
+          <div className="problem-feature-list">
+            {topikFeatures.map((item) => (
+              <article className="problem-feature-row" key={item.problem}>
+                <div className="problem-feature-copy">
+                  <p className="problem-label">Problem</p>
+                  <p>{item.problem}</p>
+                  <ArrowDown aria-hidden="true" />
+                  <p className="problem-label">Feature</p>
+                  <h4>{item.feature}</h4>
                 </div>
-                <p>{project.description}</p>
-              </div>
-            </Link>
-          ))}
+                <figure>
+                  <ImageSlot image={item.image} className="builder-feature-image" />
+                </figure>
+              </article>
+            ))}
+          </div>
+        </section>
+        <Observation>
+          <strong>My part:</strong> I decided what to build from my own study pain points, tested
+          every version on my phone, and kept asking for changes until it fit how I learn.
+        </Observation>
+      </CaseSection>
+
+      <CaseSection title="Duee Academy – English learning website for an English centre">
+        <div className="builder-card-heading">
+          <p className="project-kicker">In progress</p>
+          <Button asChild>
+            <a href="https://anhduee-academy.vercel.app/" target="_blank" rel="noopener noreferrer">
+              Visit live website
+              <ArrowUpRight />
+            </a>
+          </Button>
         </div>
-      </section>
-      <section className="toolkit-section scroll-reveal" aria-labelledby="toolkit-heading">
-        <h2 id="toolkit-heading">My toolkit</h2>
-        <ToolChips tools={toolkit} />
-      </section>
-      <section className="contact-band scroll-reveal">
-        <p className="eyebrow">Let’s create something</p>
-        <h2>Have a brief? Let's make it.</h2>
-        <a href="mailto:maihoanglinh2710@gmail.com" className="contact-email">
-          maihoanglinh2710@gmail.com
-          <ArrowUpRight />
-        </a>
-      </section>
+        <dl className="builder-meta">
+          <div>
+            <dt>Role</dt>
+            <dd>Product & visual design owner</dd>
+          </div>
+          <div>
+            <dt>Built with</dt>
+            <dd>Claude, plus a developer friend for extra code</dd>
+          </div>
+          <div>
+            <dt>Pilot test</dt>
+            <dd>~10 students</dd>
+          </div>
+        </dl>
+
+        <div className="builder-story-grid">
+          <figure className="builder-logo-figure">
+            <ImageSlot image={dueeLogo} className="builder-logo-image" />
+            <figcaption>Approved Duee Academy logo</figcaption>
+          </figure>
+          <div>
+            <h3>Logo story</h3>
+            <p>
+              I briefed ChatGPT with the idea and generated many versions until the owner approved
+              this one: a D with a graduation cap and a curious cat.
+            </p>
+            <h3>My part</h3>
+            <p>
+              Visual identity, page layout, and deciding what each page should contain and in which
+              order.
+            </p>
+          </div>
+        </div>
+
+        <section className="problem-features" aria-label="Problem to feature">
+          <h3>Problem → Feature</h3>
+          <div className="problem-feature-list">
+            {dueeFeatures.map((item) => (
+              <article className="problem-feature-row" key={item.problem}>
+                <div className="problem-feature-copy">
+                  <p className="problem-label">Problem</p>
+                  <p>{item.problem}</p>
+                  <ArrowDown aria-hidden="true" />
+                  <p className="problem-label">Feature</p>
+                  <h4>{item.feature}</h4>
+                </div>
+                <figure>
+                  <ImageSlot image={item.image} className="builder-feature-image" />
+                </figure>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <figure className="builder-how-it-works">
+          <ImageSlot image={dueeHowItWorks} className="builder-feature-image" />
+          <figcaption>
+            Teacher assigns → student practises → mistakes saved → teacher re-teaches weak areas.
+          </figcaption>
+        </figure>
+        <Observation>
+          <strong>Next step:</strong> Collecting feedback from the pilot group to improve the next
+          version.
+        </Observation>
+      </CaseSection>
+
+      <CaseSection title="This portfolio">
+        <p className="project-detail-copy">
+          Built with Lovable from my own content plan and prompts – structure, copy and image
+          selection by me.
+        </p>
+      </CaseSection>
     </>
   );
 }
